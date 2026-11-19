@@ -17,6 +17,7 @@ import { getAllResumeExamples, type ResumeExample } from '@/lib/examples/resume-
 import { templateRoleData } from '@/lib/templates/template-role-data';
 import '@/styles/article-prose.css';
 import { ArticleTocSidebar } from '@/components/articles/article-toc-sidebar';
+import { pluginPath, tutorialImage, tutorialSlug } from '@/lib/seo/resume-plugin';
 
 type TemplateRoleRecord = ReturnType<typeof templateRoleData.getAllTemplateRoles>[number];
 
@@ -96,6 +97,11 @@ export async function generateMetadata({ params }: SlugPageProps): Promise<Metad
   const article = await getPublishedArticle(slug);
   if (!article) return { title: '文章未找到' };
   const catMeta = getCategoryMeta(article.category);
+  const tutorialCard = slug === tutorialSlug ? {
+    title: article.title,
+    description: article.abstract.slice(0, 160),
+    images: [tutorialImage],
+  } : undefined;
   return {
     title: `${article.title} - ${catMeta.label}`,
     description: article.abstract.slice(0, 160),
@@ -110,7 +116,9 @@ export async function generateMetadata({ params }: SlugPageProps): Promise<Metad
       publishedTime: article.createdAt,
       modifiedTime: article.updatedAt,
       tags: article.tags,
+      ...(tutorialCard && { ...tutorialCard, url: `https://aijianli.cn/articles/${slug}` }),
     },
+    ...(tutorialCard && { twitter: { ...tutorialCard, card: 'summary_large_image' } }),
   };
 }
 
@@ -134,6 +142,7 @@ export default async function ArticleDetailPage({ params }: SlugPageProps): Prom
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: article.title,
+    ...(slug === tutorialSlug && { image: tutorialImage.url }),
     description: article.abstract,
     datePublished: article.createdAt,
     dateModified: article.updatedAt,
@@ -209,6 +218,11 @@ export default async function ArticleDetailPage({ params }: SlugPageProps): Prom
                 </h1>
                 <p className="text-base text-slate-500 leading-relaxed">{article.abstract}</p>
                 {/* Tags */}
+                {slug === tutorialSlug && (
+                  <Link href={pluginPath} className="inline-block mt-3 text-violet-700 underline underline-offset-4">
+                    查看智简简历开源插件介绍与下载入口
+                  </Link>
+                )}
                 <div className="flex flex-wrap gap-2 mt-4">
                   {article.tags.map((tag) => (
                     <span

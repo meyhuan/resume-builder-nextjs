@@ -1,22 +1,53 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { pluginPath, tutorialPath } from "@/lib/seo/resume-plugin";
 import styles from "./page.module.css";
 
 const repo = "https://github.com/meyhuan/zhijian-resume-plugin";
+const pageUrl = `https://aijianli.cn${pluginPath}`;
+const shareCard = {
+  title: "智简简历开源插件｜在豆包里编辑简历、导出分页 PDF",
+  description: "下载 Windows 本地插件，直接在豆包里改简历、换模板、调行距，导出 A4 分页 PDF。",
+  images: [{ url: "https://aijianli.cn/images/resume-plugin/editor.png", alt: "智简简历插件的豆包内嵌编辑器" }],
+};
+const pluginSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${pageUrl}#software`,
+      name: "智简简历开源插件",
+      url: pageUrl,
+      mainEntityOfPage: pageUrl,
+      description: shareCard.description,
+      operatingSystem: "Windows x64",
+      applicationCategory: "BusinessApplication",
+      license: "https://www.apache.org/licenses/LICENSE-2.0",
+      sameAs: repo,
+      installUrl: `${repo}/releases/latest`,
+      publisher: { "@type": "Organization", name: "智简简历", url: "https://aijianli.cn" },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "首页", item: "https://aijianli.cn" },
+        { "@type": "ListItem", position: 2, name: "智简简历开源插件", item: pageUrl },
+      ],
+    },
+  ],
+};
 const prompt = "请用智简简历创建一份虚构的中文求职简历，并打开内嵌编辑器，让我修改内容、切换模板、调整行间距并导出分页 PDF。";
 
 export const metadata: Metadata = {
   title: "开源简历插件：豆包本地编辑与分页 PDF 导出",
   description: "智简简历开源本地插件：豆包 Windows 电脑版上传 ZIP 安装，在内嵌编辑器修改简历、切换模板、调整行距并导出 A4 分页 PDF。查看安装步骤、实测记录与使用限制。",
-  alternates: { canonical: "/open-source/resume-plugin" },
+  alternates: { canonical: pluginPath },
   robots: { index: true, follow: true },
   openGraph: {
-    title: "智简简历开源插件｜从 AI 初稿到排版好的简历",
-    description: "在兼容的 AI 桌面客户端内编辑简历，支持模板、行距和分页 PDF。",
-    images: ["/images/resume-plugin/editor.png"],
-    url: "https://aijianli.cn/open-source/resume-plugin",
+    ...shareCard, type: "website", url: pageUrl,
   },
+  twitter: { ...shareCard, card: "summary_large_image" },
 };
 
 const faqs = [
@@ -30,6 +61,7 @@ const faqs = [
 export default function ResumePluginPage() {
   return (
     <div className={styles.page}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pluginSchema) }} />
       <div className={styles.review}>智简简历开源项目 · v0.4.0</div>
       <header className={styles.header}>
         <Link href="/" className={styles.brand}><Image src="/images/resume-plugin/icon.png" width={34} height={34} alt="" />智简简历<span>开源项目</span></Link>
@@ -66,6 +98,7 @@ export default function ResumePluginPage() {
           </ol>
           <div className={styles.prompt}><span>复制这句话开始</span><p>{prompt}</p></div>
           <a href={`${repo}/blob/main/docs/doubao.md`}>查看完整安装与排错说明 ↗</a>
+          <p><Link href={tutorialPath}>阅读实测教程：在豆包中排版简历并导出分页 PDF →</Link></p>
         </section>
         <section className={styles.section}>
           <div className={styles.eyebrow}>选择适合你的方式</div><h2>本地插件，还是在线制作？</h2>

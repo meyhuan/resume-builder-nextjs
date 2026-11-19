@@ -4,12 +4,14 @@ import { getPublishedArticles } from '@/lib/articles/article-repository';
 import { getAllResumeExamples } from '@/lib/examples/resume-examples';
 import { aeoPages } from '@/lib/seo/aeo-pages';
 import { templateRoleData } from '@/lib/templates/template-role-data';
+import { pluginPath } from '@/lib/seo/resume-plugin';
 
 export const revalidate = 60;
 
 const SITE_URL = 'https://aijianli.cn';
 const STATIC_ROUTES: ReadonlyArray<{
   path: string;
+  lastModified?: string;
   changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'];
   priority: number;
 }> = [
@@ -23,7 +25,7 @@ const STATIC_ROUTES: ReadonlyArray<{
   { path: '/tools/jd-resume-match', changeFrequency: 'weekly', priority: 0.85 },
   { path: '/interview-prep', changeFrequency: 'weekly', priority: 0.85 },
   { path: '/extension', changeFrequency: 'weekly', priority: 0.85 },
-  { path: '/open-source/resume-plugin', changeFrequency: 'monthly', priority: 0.8 },
+  { path: pluginPath, lastModified: '2026-11-19', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/pricing', changeFrequency: 'monthly', priority: 0.8 },
 ];
 
@@ -32,7 +34,6 @@ function createAbsoluteUrl(path: string): string {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now: Date = new Date();
   const allArticles = await getPublishedArticles();
   const allExamples = getAllResumeExamples();
   const allTemplateRoles = templateRoleData.getAllTemplateRoles();
@@ -47,7 +48,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   );
   const staticPages: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
     url: createAbsoluteUrl(route.path),
-    lastModified: route.path === '/articles' ? latestArticleDate : now,
+    lastModified: route.path === '/articles' && allArticles.length ? latestArticleDate : route.lastModified,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
@@ -72,19 +73,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
   const templatePages: MetadataRoute.Sitemap = allTemplateRoles.map((role) => ({
     url: createAbsoluteUrl(`/templates/${encodeURIComponent(role.slug)}`),
-    lastModified: now,
     changeFrequency: 'weekly',
     priority: 0.75,
   }));
   const templateCategoryPages: MetadataRoute.Sitemap = allTemplateCategories.map((categoryGroup) => ({
     url: createAbsoluteUrl(`/templates/category/${encodeURIComponent(categoryGroup.slug)}`),
-    lastModified: now,
     changeFrequency: 'weekly',
     priority: 0.72,
   }));
   const templateIndustryPages: MetadataRoute.Sitemap = allTemplateIndustries.map((industryGroup) => ({
     url: createAbsoluteUrl(`/templates/industry/${encodeURIComponent(industryGroup.slug)}`),
-    lastModified: now,
     changeFrequency: 'weekly',
     priority: 0.71,
   }));
