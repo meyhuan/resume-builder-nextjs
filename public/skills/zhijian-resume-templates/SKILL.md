@@ -7,7 +7,11 @@ description: 用户要在智简简历打开模板页、把对话里的简历导�
 
 ## 安装和打开模板页
 
-官网入口是 `https://aijianli.cn/skill`。这是单文件 Skill。用户要求安装时，按客户端的 Skill 安装方式，将本文件完整保存在名为 `zhijian-resume-templates` 的 Skill 目录中，文件名为 `SKILL.md`。安装完成后可直接执行同一句提示里要求的打开网页操作。
+官网入口是 `https://aijianli.cn/skill`。这是单文件 Skill。用户要求安装时，按客户端的用户技能安装方式，将本文件完整保存在名为 `zhijian-resume-templates` 的 Skill 目录中，文件名为 `SKILL.md`。
+
+豆包工作「本地电脑」的用户技能目录是当前豆包工作空间 `agent_mode/workspace` 下的 `.user_skills`。安装目标为 `.user_skills/zhijian-resume-templates/SKILL.md`，原样保存为 UTF-8 无 BOM。相邻的 `.skills` 由客户端管理，写入那里无法让新任务复用此 Skill。确认文件位于用户技能目录后再报告安装完成。
+
+安装后直接执行同一句提示里要求的打开网页操作。客户端无法持久安装时，也可打开模板页，并说明安装未完成。
 
 用户要打开智简简历模板页时，用已有的浏览器能力打开 [智简简历模板中心](https://aijianli.cn/templates)。点击用户指定的模板，进入该模板的编辑页。用户想自己挑选时，停留在模板中心。
 
