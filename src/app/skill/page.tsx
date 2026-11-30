@@ -22,9 +22,13 @@ export default function ResumeSkillPage() {
         <blockquote className="mt-5 rounded-lg border border-violet-200 bg-violet-50 px-4 py-3 font-medium leading-7 text-violet-950">
           {installPrompt}
         </blockquote>
-        <p className="mt-5 text-sm leading-6 text-slate-600">
-          客户端可从 GitHub 安装名为 <code className="break-all text-slate-900">zhijian-resume-templates</code> 的 Skill，随后打开模板页。
-        </p>
+        <div className="mt-5 space-y-2 text-sm leading-6 text-slate-600">
+          <p>Codex 可从下方 GitHub 安装源安装这个 Skill，随后打开模板页。</p>
+          <p>
+            豆包工作（本地电脑）读取下方的 <code>SKILL.md</code>，将原文件以 UTF-8 无 BOM 保存到当前工作空间的用户技能目录
+            <code className="break-all text-slate-900">.user_skills/zhijian-resume-templates/SKILL.md</code>，然后打开模板页。
+          </p>
+        </div>
         <div className="mt-6 flex flex-wrap items-center gap-4 text-sm font-medium">
           <Link href="/templates" className="rounded-lg bg-violet-700 px-4 py-2.5 text-white hover:bg-violet-800">
             打开模板页
