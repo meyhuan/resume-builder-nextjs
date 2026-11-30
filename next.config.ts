@@ -36,6 +36,10 @@ const nextConfig: NextConfig = {
   async rewrites() {
     const indexNowKey: string | undefined = process.env.INDEXNOW_KEY;
     return [
+      {
+        source: '/skill',
+        destination: '/skills/zhijian-resume-templates/SKILL.md',
+      },
       // Keep resume fonts same-origin in editor, preview, and print pages.
       // OSS does not currently send a CORS header for localhost requests.
       {
