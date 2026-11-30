@@ -216,6 +216,7 @@ function describeUnknownError(error: unknown): string {
 export default function ResumeEditor({ resumeId: initialResumeId, initialData }: ResumeEditorProps): ReactElement {
   const router = useRouter()
   const searchParams = useSearchParams()
+  const openTemplatePanel = searchParams.get('panel') === 'templates'
   const resume = useAppStore((s) => s.resume)
   // Mutable resumeId — starts undefined in guest mode, set after first save
   const [resumeId, setResumeId] = useState<string | undefined>(initialResumeId)
@@ -228,7 +229,7 @@ export default function ResumeEditor({ resumeId: initialResumeId, initialData }:
   useEffect(() => {
     setIsHydrated(true)
   }, [])
-  const needsForceLogin = isHydrated && !token
+  const needsForceLogin = isHydrated && !token && !(openTemplatePanel && !initialResumeId)
 
   const setResume = useAppStore((s) => s.setResume)
   const resetResume = useAppStore((s) => s.resetResume)
@@ -280,7 +281,8 @@ export default function ResumeEditor({ resumeId: initialResumeId, initialData }:
   const [saveErrorPersistent, setSaveErrorPersistent] = useState(false)
   const lastThumbnailUpdateRef = useRef<number>(0)
   const lastThumbnailContentRef = useRef<string>('')
-  const sidebarReady = useEditorSidebarPreference(initialResumeId || 'local', searchParams.get('source') === 'ai' ? 'ai' : 'sections')
+  const defaultSidebarPanel = searchParams.get('source') === 'ai' ? 'ai' : 'sections'
+  const sidebarReady = useEditorSidebarPreference(initialResumeId || 'local', openTemplatePanel ? 'templates' : defaultSidebarPanel)
   const storedActivePanel = useEditorUiStore((state) => state.activePanel)
   const activePanel = sidebarReady ? storedActivePanel : null
   const setActivePanel = useEditorUiStore((state) => state.setActivePanel)

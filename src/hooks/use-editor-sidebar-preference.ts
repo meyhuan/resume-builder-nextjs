@@ -37,16 +37,18 @@ function savedPanel(
 /** Restore only after hydration and before mounting the assistant for a document. */
 export function useEditorSidebarPreference(
   documentId: string,
-  initialPanel: 'sections' | 'ai' = 'sections',
+  initialPanel: 'sections' | 'ai' | 'templates' = 'sections',
 ): boolean {
   const [initializedFor, setInitializedFor] = useState<string | null>(null);
   const initializationKey = `${documentId}:${initialPanel}`;
   useEffect(() => {
     const mode = viewport();
-    const preference = readPreference(mode) || {
-      open: mode === 'desktop' || initialPanel === 'ai',
-      panel: initialPanel,
-    };
+    const preference = initialPanel === 'templates'
+      ? { open: true, panel: initialPanel }
+      : readPreference(mode) || {
+        open: mode === 'desktop' || initialPanel === 'ai',
+        panel: initialPanel,
+      };
     const state = useEditorUiStore.getState();
     const hasPendingTask =
       Boolean(state.pendingAiMessage) ||

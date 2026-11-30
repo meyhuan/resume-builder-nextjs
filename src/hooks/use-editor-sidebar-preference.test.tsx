@@ -67,6 +67,22 @@ it.each([
   },
 );
 
+it.each([
+  { size: 1440, mode: 'desktop', open: true },
+  { size: 600, mode: 'narrow', open: false },
+])('opens templates on an explicit link at $size px and preserves the saved preference', ({ size, mode, open }) => {
+  width(size);
+  const preference = JSON.stringify({ open, panel: 'layout' });
+  localStorage.setItem(key(mode), preference);
+  const { result } = renderHook(() => useEditorSidebarPreference('local', 'templates'));
+  expect(result.current).toBe(true);
+  expect(useEditorUiStore.getState()).toMatchObject({
+    activePanel: 'templates',
+    showAiChat: false,
+  });
+  expect(localStorage.getItem(key(mode))).toBe(preference);
+});
+
 it('uses the new entry default on client navigation without a saved choice', () => {
   const hook = renderHook(
     ({ panel }: { panel: 'sections' | 'ai' }) =>

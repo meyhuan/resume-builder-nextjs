@@ -7,7 +7,7 @@ const installPrompt = '安装 aijianli.cn/skill，打开智简简历模板页。
 
 export const metadata: Metadata = {
   title: '智简简历 Skill',
-  description: '在支持安装 Skill 的 AI 客户端里，一句话打开智简简历模板页。',
+  description: '在支持安装 Skill 的 AI 客户端里，一句话打开智简简历编辑器并展开模板侧边栏。',
   alternates: { canonical: 'https://aijianli.cn/skill' },
 };
 
@@ -23,15 +23,16 @@ export default function ResumeSkillPage() {
           {installPrompt}
         </blockquote>
         <div className="mt-5 space-y-2 text-sm leading-6 text-slate-600">
-          <p>Codex 可从下方 GitHub 安装源安装这个 Skill，随后打开模板页。</p>
+          <p>这句提示会打开智简简历编辑器，并展开「模板」侧边栏。</p>
+          <p>Codex 可使用下方的 GitHub 安装源。</p>
           <p>
             豆包工作（本地电脑）读取下方的 <code>SKILL.md</code>，将原文件以 UTF-8 无 BOM 保存到当前工作空间的用户技能目录
-            <code className="break-all text-slate-900">.user_skills/zhijian-resume-templates/SKILL.md</code>，然后打开模板页。
+            <code className="break-all text-slate-900">.user_skills/zhijian-resume-templates/SKILL.md</code>，然后打开编辑器。
           </p>
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-4 text-sm font-medium">
-          <Link href="/templates" className="rounded-lg bg-violet-700 px-4 py-2.5 text-white hover:bg-violet-800">
-            打开模板页
+          <Link href="/editor/new?panel=templates" className="rounded-lg bg-violet-700 px-4 py-2.5 text-white hover:bg-violet-800">
+            打开编辑器并选模板
           </Link>
           <a href={skillSource} className="text-violet-700 underline underline-offset-4 hover:text-violet-900">
             GitHub 安装源
